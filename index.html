@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>春日徒步冥想会（Taronga Zoo → Bradleys Head → Chowder Bay）｜移动端说明页</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <style>
+    :root{
+      --bg:#f7f8fa;--card:#ffffff;--text:#0f172a;--muted:#475569;--accent:#2563eb;--accent-2:#0ea5e9;--success:#16a34a;--warn:#f59e0b;--danger:#ef4444;--shadow:0 8px 20px rgba(2,6,23,.08);
+      --radius:16px;--radius-sm:12px;--radius-lg:20px;
+    }
+    html,body{height:100%}
+    body{margin:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:980px;margin:0 auto;padding:12px 12px 72px}
+    header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#fff,rgba(255,255,255,.94));backdrop-filter:saturate(180%) blur(4px);border-bottom:1px solid #eef2f7}
+    header .bar{max-width:980px;margin:0 auto;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+    header .btns{display:flex;gap:8px;flex-wrap:wrap}
+    .title{padding:14px 8px 8px}
+    h1{font-size:22px;line-height:1.25;margin:0 0 4px}
+    .subtle{font-size:12px;color:#64748b}
+    .chip{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#1e3a8a;border-radius:999px;padding:4px 10px;font-size:12px}
+    .btn{appearance:none;border:0;background:var(--accent);color:#fff;padding:10px 12px;border-radius:12px;box-shadow:var(--shadow);font-weight:600;font-size:14px}
+    .btn.secondary{background:#0f172a;color:#fff}
+    .btn.ghost{background:#e2e8f0;color:#0f172a}
+    .btn.link{background:transparent;color:var(--accent);padding:0}
+    .grid{display:grid;gap:12px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+    .card h2{margin:0 0 8px;font-size:18px}
+    .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .meta .kv{background:#f8fafc;border-radius:12px;padding:10px}
+    .kv .k{font-size:12px;color:var(--muted)}
+    .kv .v{font-weight:700;margin-top:2px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .timeline{display:grid;gap:8px}
+    .tl-item{display:grid;grid-template-columns:112px 1fr auto;gap:8px;align-items:flex-start;background:#fafafa;border-radius:12px;padding:10px}
+    .time{font-variant-numeric:tabular-nums;font-weight:700}
+    .muted{color:#64748b;font-size:12px}
+    .map-wrap{height:380px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    #map{height:100%;width:100%}
+    .note{font-size:12px;color:#475569}
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .bullet{display:flex;gap:8px}
+    .bullet .dot{width:8px;height:8px;border-radius:999px;margin-top:6px}
+    details{background:#ffffff;border-radius:12px;padding:10px}
+    details+details{margin-top:8px}
+    summary{font-weight:700;cursor:pointer}
+    footer{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;z-index:40}
+    .footbar{display:flex;gap:10px;background:#0f172a;color:#fff;padding:10px;border-radius:999px;box-shadow:var(--shadow)}
+    .footbar a{color:#fff;text-decoration:none}
+    .tag{display:inline-block;border:1px dashed #94a3b8;color:#475569;border-radius:999px;font-size:11px;padding:2px 8px}
+    .controls{position:absolute;z-index:500;display:flex;gap:6px;right:10px;bottom:10px;top:auto}
+    .ctrl{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:6px 10px;font-size:12px;box-shadow:var(--shadow)}
+    .legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin-top:8px}
+    .legend .item{display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:6px 8px;border-radius:999px}
+    .marker-dot{width:10px;height:10px;border-radius:999px;display:inline-block}
+    .hint{background:#fff7ed;color:#9a3412;padding:8px 10px;border-radius:10px;border:1px solid #fed7aa;font-size:12px}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-size:12px;background:#e2e8f0;border-radius:6px;padding:0 6px}
+    .small{font-size:12px}
+    .warn{color:#b45309}
+    @media(min-width:720px){
+      .meta{grid-template-columns:repeat(4,1fr)}
+      .map-wrap{height:520px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="title">
+        <h1>春日徒步冥想会（Taronga Zoo → Bradleys Head → Chowder Bay）</h1>
+        <div class="subtle">时间以当日实时班次为准 · 时区：Australia/Sydney（AEDT）</div>
+      </div>
+      <div class="btns"></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- 关键信息卡片 -->
+    <section class="card">
+      <div class="section-title">
+        <h2>关键信息</h2>
+        <span class="chip">2025.10.25（星期六）</span>
+      </div>
+      <div class="meta">
+        <div class="kv"><div class="k">集合</div><div class="v">11:30 am · Circular Quay Wharf 4</div></div>
+        <div class="kv"><div class="k">去程渡轮</div><div class="v">11:52 am → 12:04 pm（Taronga Zoo Wharf）</div></div>
+        <div class="kv"><div class="k">冥想</div><div class="v">12:30–1:30 pm（Bradleys Head Amphitheatre）</div></div>
+        <div class="kv"><div class="k">中段公交</div><div class="v">Route 111 · 2:38 pm → 2:52 pm</div></div>
+      </div>
+      <div class="note" style="margin-top:8px">
+        <span class="tag">轻中等强度</span>
+        <span class="tag">沿海步道 · 台阶/缓坡</span>
+        <span class="tag">自带饮水与坐垫</span>
+      </div>
+    </section>
+
+    <!-- 地图 -->
+    <section class="card">
+      <div class="section-title">
+        <h2>交互式地图</h2>
+        <span class="muted">（徒步折线为示意）</span>
+      </div>
+      <div class="map-wrap">
+        <div id="map"></div>
+        <div class="controls">
+          <button class="ctrl" id="fitAll">查看整段路线</button>
+          <button class="ctrl" id="resetView">重置视图</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="item"><span class="marker-dot" style="background:#2563eb"></span>集合点</span>
+        <span class="item"><span class="marker-dot" style="background:#22c55e"></span>下船点</span>
+        <span class="item"><span class="marker-dot" style="background:#f97316"></span>打卡/冥想</span>
+        <span class="item"><span class="marker-dot" style="background:#a855f7"></span>公交站</span>
+        <span class="item"><span class="marker-dot" style="background:#ef4444"></span>回程码头</span>
+      </div>
+    </section>
+
+    <!-- 时间表 -->
+    <section class="card">
+      <div class="section-title">
+        <h2>行程时间表</h2>
+        <span class="muted">右侧为机动缓冲（±10–15 分钟）</span>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <!-- 路线与集合说明 -->
+    <section class="card">
+      <div class="section-title"><h2>路线与集合说明</h2></div>
+      <div class="grid" style="gap:10px">
+        <div class="hint">
+          <strong>集合：</strong>11:30 am 于 Circular Quay Wharf 4。 若逾时 20 分钟，建议直接乘坐渡轮前往 <strong>Taronga Zoo Wharf</strong> 与队伍汇合。
+        </div>
+        <div>
+          <strong>中途加入/离队：</strong>可在以下任一点合流或离队：
+          <ul>
+            <li>Taronga Zoo Wharf（去程下船点）</li>
+            <li>Bradleys Head Amphitheatre（观景与冥想地）</li>
+            <li>Chowder Bay Rd opp Sydney Institute of Marine Science（Route 111 站）</li>
+          </ul>
+        </div>
+        <div class="muted small">
+          <strong>天气与设施（预计）：</strong>沿线多为海岸林荫步道，部分路段无遮阴；Bradleys Head 附近与 Chowder Bay 周边常见洗手间与饮水点（以现场标识为准）。请做好防晒、补水与台阶路段的行走安全。
+        </div>
+      </div>
+    </section>
+
+    <!-- 备选班次 -->
+    <section class="card">
+      <div class="section-title">
+        <h2>备选班次 <span class="warn small">（出发前请以实时时刻更新）</span></h2>
+      </div>
+      <ul>
+        <li>去程渡轮（目标 <strong>11:52 am</strong>）：备选  <strong>12:52 pm</strong>（到达约 12 分钟后）<span class="muted"> · 请以当天实时班次更新</span></li>
+        <li>111 路公交（目标 <strong>2:38 pm</strong>）：备选  <strong>3:38 pm</strong>（到达约 14 分钟后）<span class="muted"> · 请以当天实时班次更新</span></li>
+        <li>回程渡轮（目标 <strong>3:30 pm</strong>）：备选 <strong>4:30 pm</strong>（到达约 15 分钟后）<span class="muted"> · 请以当天实时班次更新</span></li>
+      </ul>
+    </section>
+
+    <!-- 注意事项 -->
+    <section class="card">
+      <div class="section-title"><h2>注意事项</h2></div>
+      <div class="twocol">
+        <div class="bullet"><span class="dot" style="background:#0ea5e9"></span>穿着：抓地力好的运动鞋，轻薄防晒衣物，帽子与墨镜</div>
+        <div class="bullet"><span class="dot" style="background:#0ea5e9"></span>装备：1–1.5L 饮水，简易垫/薄坐垫（冥想用），零食</div>
+        <div class="bullet"><span class="dot" style="background:#10b981"></span>安全：自负风险，量力而行；沿步道行走，遵守指示牌</div>
+        <div class="bullet"><span class="dot" style="background:#10b981"></span>手机：电量 ≥ 60%，开启定位</div>
+        <div class="bullet"><span class="dot" style="background:#f59e0b"></span>垃圾带走：保持步道清洁</div>
+        <div class="bullet"><span class="dot" style="background:#f59e0b"></span>过敏/不适：提前告知组织者；现场若不适请立刻提出</div>
+        <div class="bullet"><span class="dot" style="background:#ef4444"></span>费用：自理公共交通费用</div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="card">
+      <div class="section-title"><h2>常见问题</h2></div>
+      <details>
+        <summary>Q1：我临时迟到/找不到队伍怎么办？</summary>
+        <div class="muted">A：请直接乘渡轮到 Taronga Zoo Wharf 或按地图前往下一个合流点，并在群里共享定位。</div>
+      </details>
+      <details>
+        <summary>Q2：第一次冥想会不会尴尬？</summary>
+        <div class="muted">A：组织者会给出简单引导；自愿参与，尊重彼此感受。</div>
+      </details>
+      <details>
+        <summary>Q3：全程距离与难度？</summary>
+        <div class="muted">A：为轻中等强度的海岸步道，台阶与缓坡为主，预留足够时间与饮水即可。</div>
+      </details>
+    </section>
+
+    
+  </div>
+
+  
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+  // === 轻量 JSON 数据：关键点位与时间表 ===
+  const DATA = {
+    dateISO: '2025-10-25', // Australia/Sydney
+    title: '春日徒步冥想会（Taronga Zoo → Bradleys Head → Chowder Bay）',
+    timezone: 'Australia/Sydney',
+    points: [
+      { key:'meet', name:'集合点｜Circular Quay Wharf 4', type:'meet', time:'11:30 am', lat:-33.86125, lng:151.21190, gmaps:'Circular Quay Wharf 4', note:'在 Wharf 4 集合，逾时 20 分钟可直接前往 Taronga Zoo Wharf 与队伍汇合。' },
+      { key:'ferry_in', name:'去程下船｜Taronga Zoo Wharf', type:'ferry_in', time:'12:04 pm', lat:-33.84350, lng:151.23910, gmaps:'Taronga Zoo Wharf', note:'从 Circular Quay 11:52 am 渡轮出发，约 12:04 pm 抵达。' },
+      { key:'view_meditate', name:'观景与冥想｜Bradleys Head Amphitheatre', type:'meditate', time:'12:30–1:30 pm', lat:-33.85260, lng:151.24740, gmaps:'Bradleys Head Amphitheatre', note:'观景 + 冥想 2 sets + 讨论（45–60 分钟），约 1:30 pm 继续出发。' },
+      { key:'bus_stop', name:'公交站｜Chowder Bay Rd opp Sydney Institute of Marine Science', type:'bus', time:'2:38 pm', lat:-33.84290, lng:151.25660, gmaps:'Chowder Bay Rd opp Sydney Institute of Marine Science', note:'计划乘 Route 111，2:38 pm 上车 → 2:52 pm 抵达 South Mosman Wharf。' },
+      { key:'ferry_out', name:'回程渡轮｜South Mosman Wharf', type:'ferry_out', time:'3:30 pm', lat:-33.84100, lng:151.24440, gmaps:'South Mosman Wharf', note:'乘 3:30 pm 渡轮，约 3:45 pm 到达 Circular Quay。' }
+    ],
+    timeline: [
+      { t:'11:30 am', title:'集合（Wharf 4）', hint:'±10–15 分钟机动' },
+      { t:'11:52 am → 12:04 pm', title:'渡轮开 → 到（Taronga Zoo Wharf）', hint:'±10–15 分钟机动' },
+      { t:'12:30 pm', title:'抵达 Bradleys Head Amphitheatre', hint:'±10–15 分钟机动' },
+      { t:'12:30–1:30 pm', title:'观景 + 冥想 + 讨论（45–60 分钟）', hint:'±10–15 分钟机动' },
+      { t:'1:30 pm', title:'继续徒步前往 Chowder Bay 路 111 站', hint:'±10–15 分钟机动' },
+      { t:'2:38 pm → 2:52 pm', title:'乘 111 → 到 South Mosman Wharf', hint:'±10–15 分钟机动' },
+      { t:'3:30 pm → 约 3:45 pm', title:'回程渡轮 → 到 Circular Quay', hint:'±10–15 分钟机动' }
+    ],
+    lines: [
+      // 徒步段（示意 polyline）
+      { from:'ferry_in', to:'view_meditate' },
+      { from:'view_meditate', to:'bus_stop' }
+    ]
+  };
+
+  // === 时间表渲染 ===
+  const tl = document.getElementById('timeline');
+  DATA.timeline.forEach(row => {
+    const div = document.createElement('div');
+    div.className = 'tl-item';
+    div.innerHTML = `<div class="time">${row.t}</div><div>${row.title}</div><div class="muted">${row.hint}</div>`;
+    tl.appendChild(div);
+  });
+
+  // === 地图渲染 ===
+  const map = L.map('map', { zoomControl: true, scrollWheelZoom: true });
+  const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  const colors = { meet:'#2563eb', ferry_in:'#22c55e', meditate:'#f97316', bus:'#a855f7', ferry_out:'#ef4444' };
+  const bounds = [];
+
+  function makeDivIcon(hex){
+    return L.divIcon({
+      html:`<div style="width:14px;height:14px;border-radius:999px;background:${hex};border:2px solid #fff;box-shadow:0 0 0 2px rgba(2,6,23,.15)"></div>`,
+      className:'', iconSize:[14,14]
+    });
+  }
+
+  const pointByKey = Object.fromEntries(DATA.points.map(p=>[p.key,p]));
+
+  DATA.points.forEach(p=>{
+    const icon = makeDivIcon(colors[p.type]||'#0ea5e9');
+    const m = L.marker([p.lat,p.lng], { icon }).addTo(map);
+    bounds.push([p.lat,p.lng]);
+    const gq = encodeURIComponent(p.gmaps);
+    const osm = `https://www.openstreetmap.org/search?query=${gq}`;
+    const apple = `https://maps.apple.com/?q=${gq}`;
+    const bing = `https://www.bing.com/maps?q=${gq}`;
+    const popup = `
+      <div style="min-width:200px">
+        <strong>${p.name}</strong><br/>
+        <span class="muted">计划时间：${p.time}</span><br/>
+        <span class="muted">${p.note||''}</span><br/>
+        <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">
+          <a href="${osm}" target="_blank" rel="noopener">OSM 导航</a>
+          <a href="${apple}" target="_blank" rel="noopener">Apple 地图</a>
+          <a href="${bing}" target="_blank" rel="noopener">Bing 地图</a>
+        </div>
+        <div class="muted" style="margin-top:2px;font-size:11px">（若 Google 受限请使用上方任意一项）</div>
+      </div>`;
+    m.bindPopup(popup);
+  });
+
+  // 折线（示意）
+  const lines = DATA.lines.map(seg=>{
+    const a = pointByKey[seg.from], b = pointByKey[seg.to];
+    const pl = L.polyline([[a.lat,a.lng],[b.lat,b.lng]], { color:'#0ea5e9', weight:4, opacity:0.9, dashArray:'6,6' }).addTo(map);
+    return pl;
+  });
+
+  // 视野控制
+  const allBounds = L.latLngBounds(bounds);
+  map.fitBounds(allBounds.pad(0.2));
+  document.getElementById('fitAll').onclick = ()=> map.fitBounds(allBounds.pad(0.2));
+  document.getElementById('resetView').onclick = ()=> map.setView([-33.848,151.245], 15);
+
+  // 底部按钮链接已在 HTML 中直接填充，避免 JS 失败导致链接不可用。
+  // 轻量 toast
+  let toastTimer=null;
+  function toast(msg){
+    clearTimeout(toastTimer);
+    const el = document.getElementById('toast') || (function(){
+      const t = document.createElement('div');
+      t.id='toast';
+      t.style.position='fixed'; t.style.left='50%'; t.style.bottom='80px'; t.style.transform='translateX(-50%)';
+      t.style.background='#0f172a'; t.style.color='#fff'; t.style.padding='10px 14px'; t.style.borderRadius='999px'; t.style.boxShadow='var(--shadow)'; t.style.zIndex='9999';
+      document.body.appendChild(t); return t;
+    })();
+    el.textContent = msg;
+    el.style.opacity = '1';
+    toastTimer = setTimeout(()=>{ el.style.opacity='0'; }, 1800);
+  }
+  </script>
+</body>
+</html>
