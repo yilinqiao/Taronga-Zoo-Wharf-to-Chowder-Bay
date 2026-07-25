@@ -1,312 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>春日徒步冥想会（Taronga Zoo → Bradleys Head → Chowder Bay）｜移动端说明页</title>
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-  <style>
-    :root{
-      --bg:#f7f8fa;--card:#ffffff;--text:#0f172a;--muted:#475569;--accent:#2563eb;--accent-2:#0ea5e9;--success:#16a34a;--warn:#f59e0b;--danger:#ef4444;--shadow:0 8px 20px rgba(2,6,23,.08);
-      --radius:16px;--radius-sm:12px;--radius-lg:20px;
-    }
-    html,body{height:100%}
-    body{margin:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-    .wrap{max-width:980px;margin:0 auto;padding:12px 12px 72px}
-    header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#fff,rgba(255,255,255,.94));backdrop-filter:saturate(180%) blur(4px);border-bottom:1px solid #eef2f7}
-    header .bar{max-width:980px;margin:0 auto;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}
-    header .btns{display:flex;gap:8px;flex-wrap:wrap}
-    .title{padding:14px 8px 8px}
-    h1{font-size:22px;line-height:1.25;margin:0 0 4px}
-    .subtle{font-size:12px;color:#64748b}
-    .chip{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#1e3a8a;border-radius:999px;padding:4px 10px;font-size:12px}
-    .btn{appearance:none;border:0;background:var(--accent);color:#fff;padding:10px 12px;border-radius:12px;box-shadow:var(--shadow);font-weight:600;font-size:14px}
-    .btn.secondary{background:#0f172a;color:#fff}
-    .btn.ghost{background:#e2e8f0;color:#0f172a}
-    .btn.link{background:transparent;color:var(--accent);padding:0}
-    .grid{display:grid;gap:12px}
-    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
-    .card h2{margin:0 0 8px;font-size:18px}
-    .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .meta .kv{background:#f8fafc;border-radius:12px;padding:10px}
-    .kv .k{font-size:12px;color:var(--muted)}
-    .kv .v{font-weight:700;margin-top:2px}
-    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-    .timeline{display:grid;gap:8px}
-    .tl-item{display:grid;grid-template-columns:112px 1fr auto;gap:8px;align-items:flex-start;background:#fafafa;border-radius:12px;padding:10px}
-    .time{font-variant-numeric:tabular-nums;font-weight:700}
-    .muted{color:#64748b;font-size:12px}
-    .map-wrap{height:380px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-    #map{height:100%;width:100%}
-    .note{font-size:12px;color:#475569}
-    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .bullet{display:flex;gap:8px}
-    .bullet .dot{width:8px;height:8px;border-radius:999px;margin-top:6px}
-    details{background:#ffffff;border-radius:12px;padding:10px}
-    details+details{margin-top:8px}
-    summary{font-weight:700;cursor:pointer}
-    footer{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;z-index:40}
-    .footbar{display:flex;gap:10px;background:#0f172a;color:#fff;padding:10px;border-radius:999px;box-shadow:var(--shadow)}
-    .footbar a{color:#fff;text-decoration:none}
-    .tag{display:inline-block;border:1px dashed #94a3b8;color:#475569;border-radius:999px;font-size:11px;padding:2px 8px}
-    .controls{position:absolute;z-index:500;display:flex;gap:6px;right:10px;bottom:10px;top:auto}
-    .ctrl{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:6px 10px;font-size:12px;box-shadow:var(--shadow)}
-    .legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin-top:8px}
-    .legend .item{display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:6px 8px;border-radius:999px}
-    .marker-dot{width:10px;height:10px;border-radius:999px;display:inline-block}
-    .hint{background:#fff7ed;color:#9a3412;padding:8px 10px;border-radius:10px;border:1px solid #fed7aa;font-size:12px}
-    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-size:12px;background:#e2e8f0;border-radius:6px;padding:0 6px}
-    .small{font-size:12px}
-    .warn{color:#b45309}
-    @media(min-width:720px){
-      .meta{grid-template-columns:repeat(4,1fr)}
-      .map-wrap{height:520px}
-    }
-  </style>
+  <meta name="theme-color" content="#071a2b" />
+  <meta name="description" content="2026年7月26日 Taronga Zoo Wharf 到 Balmoral Beach 海港徒步：天气、时间表、详细路线、容易走错的位置与撤退方案。" />
+  <meta property="og:title" content="Taronga → Middle Head → Balmoral｜海港徒步作战地图" />
+  <meta property="og:description" content="11:00 Taronga Zoo Wharf 集合｜约11km｜慢速5.5–6.5小时｜路线细节、天气与安全决策点" />
+  <meta property="og:type" content="website" />
+  <title>Taronga → Middle Head → Balmoral｜海港徒步作战地图</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://tile.openstreetmap.org" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="bar">
-      <div class="title">
-        <h1>春日徒步冥想会（Taronga Zoo → Bradleys Head → Chowder Bay）</h1>
-        <div class="subtle">时间以当日实时班次为准 · 时区：Australia/Sydney（AEDT）</div>
+  <header class="hero">
+    <div class="shell">
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark">↗</span><span>SYDNEY HARBOUR FIELD GUIDE</span></div>
+        <button class="share-btn" id="shareTop">分享给朋友</button>
       </div>
-      <div class="btns"></div>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Sunday · 26 Jul 2026</span>
+          <h1>Taronga <span class="soft">→</span><br>Middle Head<br><span class="soft">→ Balmoral</span></h1>
+          <p class="hero-copy">一条把海港、隐秘小湾、树林、旧炮台和海滩串起来的半日徒步。我们走得不快，所以按“会拍照、会休息、不会赶命”的节奏安排。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#route">查看逐段路线 ↓</a>
+            <a class="button secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Taronga+Zoo+Wharf%2C+Mosman+NSW&destination=Balmoral+Beach%2C+Mosman+NSW&travelmode=walking&waypoints=Bradleys+Head+Amphitheatre%2C+Mosman+NSW%7CChowder+Bay%2C+Mosman+NSW%7CGeorges+Head+Lookout%2C+Mosman+NSW%7CMiddle+Head+-+Gubbuh+Gubbuh%2C+Mosman+NSW">打开完整 Google 路线 ↗</a>
+          </div>
+        </div>
+        <div class="mission-card" aria-label="路线示意图">
+          <svg class="route-graphic" viewBox="0 0 520 430" role="img" aria-label="Taronga Zoo Wharf 至 Balmoral Beach 的路线示意">
+            <defs>
+              <linearGradient id="sea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#61e6d0"/><stop offset="1" stop-color="#70c8ff"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M48 342 C100 328 95 244 155 250 S235 300 271 230 S331 138 389 165 S448 104 475 70" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M48 342 C100 328 95 244 155 250 S235 300 271 230 S331 138 389 165 S448 104 475 70" fill="none" stroke="url(#sea)" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 11" filter="url(#glow)"/>
+            <g fill="#06111e" stroke="#bff8ed" stroke-width="4">
+              <circle cx="48" cy="342" r="9"/><circle cx="155" cy="250" r="9"/><circle cx="271" cy="230" r="9"/><circle cx="389" cy="165" r="9"/><circle cx="475" cy="70" r="9"/>
+            </g>
+            <g fill="#f5fbff" font-size="15" font-weight="800">
+              <text x="28" y="374">Taronga</text><text x="120" y="225">Bradleys</text><text x="239" y="265">Chowder</text><text x="345" y="138">Middle Head</text><text x="416" y="48">Balmoral</text>
+            </g>
+            <text x="36" y="48" fill="#61e6d0" font-size="13" font-weight="800" letter-spacing="2">MISSION WINDOW</text>
+            <text x="36" y="84" fill="#f5fbff" font-size="38" font-weight="900">11:00—16:35</text>
+            <text x="36" y="108" fill="#a9c3cf" font-size="13">目标在日落前 35 分钟到达</text>
+          </svg>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">集合</div><div class="stat-value">11:00</div><div class="stat-label">Taronga Zoo Wharf</div></div>
+        <div class="stat"><div class="stat-label">全程</div><div class="stat-value">≈ 11 km</div><div class="stat-label">单向 · 不折返</div></div>
+        <div class="stat"><div class="stat-label">慢速总时长</div><div class="stat-value">5.5–6.5 h</div><div class="stat-label">含午餐与拍照</div></div>
+        <div class="stat"><div class="stat-label">日落</div><div class="stat-value">17:11</div><div class="stat-label">14:30 做路线决策</div></div>
+      </div>
     </div>
   </header>
 
-  <div class="wrap">
-    <!-- 关键信息卡片 -->
-    <section class="card">
-      <div class="section-title">
-        <h2>关键信息</h2>
-        <span class="chip">2025.10.25（星期六）</span>
+  <main class="shell">
+    <section id="weather">
+      <div class="section-head">
+        <div><div class="section-kicker">Conditions</div><h2>明天天气：很适合走</h2></div>
+        <div class="section-note">BOM 对 Mosman 的逐时预报：午前偏凉，午后舒适，降雨概率接近零；海边有风，薄外套别嫌麻烦。</div>
       </div>
-      <div class="meta">
-        <div class="kv"><div class="k">集合</div><div class="v">11:30 am · Circular Quay Wharf 4</div></div>
-        <div class="kv"><div class="k">去程渡轮</div><div class="v">11:52 am → 12:04 pm（Taronga Zoo Wharf）</div></div>
-        <div class="kv"><div class="k">冥想</div><div class="v">12:30–1:30 pm（Bradleys Head Amphitheatre）</div></div>
-        <div class="kv"><div class="k">中段公交</div><div class="v">Route 111 · 2:38 pm → 2:52 pm</div></div>
+      <div class="panel weather-grid">
+        <div class="weather-main">
+          <div class="eyebrow">Mostly sunny · 0 mm</div>
+          <div class="big">15–19°C</div>
+          <div class="weather-sub">西到西南风约 15–20 km/h，上午后逐渐减弱。UV 低至中等，但海边长时间暴露仍建议防晒。</div>
+        </div>
+        <div class="weather-cell"><div class="weather-time">10:00 / 集合前</div><div class="weather-temp">15°C</div><div class="weather-sub">体感约 12°C<br>降雨 0%</div></div>
+        <div class="weather-cell"><div class="weather-time">13:00 / Chowder Bay</div><div class="weather-temp">19°C</div><div class="weather-sub">体感约 17°C<br>降雨 0%</div></div>
+        <div class="weather-cell"><div class="weather-time">16:00 / 后半程</div><div class="weather-temp">19°C</div><div class="weather-sub">体感约 16°C<br>降雨 5%</div></div>
       </div>
-      <div class="note" style="margin-top:8px">
-        <span class="tag">轻中等强度</span>
-        <span class="tag">沿海步道 · 台阶/缓坡</span>
-        <span class="tag">自带饮水与坐垫</span>
+      <div class="alert">
+        <div class="alert-icon">☀</div>
+        <div><strong>日落 17:11，国家公园按 sunrise–sunset 开放。</strong><br><span style="color:var(--muted)">14:30 前到 Georges Head 就走完整版；晚于 14:30 直接跳过 Middle Head 炮台，走短线去 Balmoral。</span></div>
+        <div class="decision">硬切点 14:30</div>
       </div>
     </section>
 
-    <!-- 地图 -->
-    <section class="card">
-      <div class="section-title">
-        <h2>交互式地图</h2>
-        <span class="muted">（徒步折线为示意）</span>
+    <section id="route">
+      <div class="section-head">
+        <div><div class="section-kicker">Route Intelligence</div><h2>逐段怎么走</h2></div>
+        <div class="section-note">地图上的折线用于定位，不是逐米 GPS 轨迹。林中以 NPWS / Harbour Trust 的实体路牌为准，Google Maps 偶尔会把 bush track 当不存在。</div>
       </div>
-      <div class="map-wrap">
-        <div id="map"></div>
-        <div class="controls">
-          <button class="ctrl" id="fitAll">查看整段路线</button>
-          <button class="ctrl" id="resetView">重置视图</button>
+      <div class="route-layout">
+        <div class="panel timeline">
+          <article class="stage">
+            <div class="stage-time">11:00</div><div class="stage-dot"></div>
+            <div><h3>① Taronga Zoo Wharf 出发</h3><p>下船后面对动物园方向，沿 <b>Athol Wharf Road</b> 上坡约 2–3 分钟。不要一路爬到动物园主入口；看到通往 <b>Bradleys Head / Chowder Bay</b> 的海岸步道标识后转入树林。</p><div class="micro"><span class="pill">起点厕所</span><span class="pill">先确认水和手机电量</span></div></div>
+          </article>
+          <article class="stage">
+            <div class="stage-time">11:15</div><div class="stage-dot"></div>
+            <div><h3>② Athol Bay 沿岸</h3><p>沿水边一路向东，保持海港在右手边。这里岔路不复杂：遇到动物园围栏或上山路，继续选 <b>Bradleys Head</b> 方向，而不是返回 zoo。</p><div class="micro"><span class="pill">林荫</span><span class="pill">少量台阶</span></div></div>
+          </article>
+          <article class="stage">
+            <div class="stage-time">11:35</div><div class="stage-dot"></div>
+            <div><h3>③ Bradleys Head Amphitheatre</h3><p>到海边石阶、HMAS Sydney 桅杆和大草地后拍照休息。继续时找 <b>Bradleys Head to Chowder Bay walk</b> 标牌，沿北侧海岸进入树林。注意：Bradleys Head 码头末端目前封闭，不影响主步道。</p><div class="micro"><span class="pill">约 1.5 km</span><span class="pill">经典海港景</span></div></div>
+          </article>
+          <article class="stage">
+            <div class="stage-time">12:05</div><div class="stage-dot"></div>
+            <div><h3>④ Taylors Bay / Chowder Head</h3><p>经过 Taylors Bay 岔口时，明天建议<b>不下海滩支线</b>，继续跟 <b>Chowder Bay / Chowder Head</b> 指示，省下约 15–25 分钟。官方前半段有很多台阶和短陡坡，慢慢走即可。</p><div class="micro"><span class="pill">容易多走支线</span><span class="pill">保持 Chowder Bay 方向</span></div></div>
+          </article>
+          <article class="stage">
+            <div class="stage-time">12:45</div><div class="stage-dot"></div>
+            <div><h3>⑤ Chowder Bay / Clifton Gardens 午餐</h3><p>下到 Clifton Gardens 后沿海边走到旧军事建筑和咖啡馆一带。计划休息 25–30 分钟，目标 <b>13:15 重新出发</b>。这里有厕所，也是第一撤退点。</p><div class="micro"><span class="pill">前半段累计约 4 km</span><span class="pill">厕所 / 咖啡</span><span class="pill">111 公交撤退</span></div></div>
+          </article>
+          <article class="stage critical">
+            <div class="stage-time">13:15</div><div class="stage-dot"></div>
+            <div><h3>⑥ Sergeants’ Mess 后的“秘密入口”</h3><p>这就是上次卡住的位置。经过 <b>Sergeants’ Mess</b>，走到 Chowder Bay Road 的小环岛/停车区附近，<b>不要在公交站结束</b>。寻找 <b>Bungaree Walkway / Georges Heights</b> 标识，从停车区旁的陡楼梯上山。楼梯会比较烧腿，但方向是对的。</p><div class="micro"><span class="pill">最容易走错</span><span class="pill">陡楼梯上坡</span><span class="pill">不是天文台，是军事观察设施</span></div></div>
+          </article>
+          <article class="stage critical">
+            <div class="stage-time">14:10</div><div class="stage-dot"></div>
+            <div><h3>⑦ Georges Head Lookout：做决定</h3><p>上到 Georges Heights 后，经过 Gunners Barracks 一带，跟 <b>Georges Head Lookout / Observation Tower</b> 标识走。到三层观察塔附近看时间：<b>14:30 前</b>继续完整版；更晚就点下方“短线”直接去 Balmoral。</p><div class="micro"><span class="pill">决策点</span><span class="pill">无厕所 / 无饮水</span></div></div>
+          </article>
+          <article class="stage">
+            <div class="stage-time">14:20</div><div class="stage-dot"></div>
+            <div><h3>⑧ Georges Head → Middle Head – Gubbuh Gubbuh</h3><p>从观察塔旁进入官方 <b>Middle Head – Gubbuh Gubbuh</b> 步道。依次会看到 Belvedere lookout、炮台和 casemates、1801 battery、Inner / Outer Middle Head forts。此段官方 3 km、1–2 小时，路标清楚；军事设施维修期间按临时绕行牌走。</p><div class="micro"><span class="pill">官方 Grade 2</span><span class="pill">约 3 km</span><span class="pill">小绕行施工</span></div></div>
+          </article>
+          <article class="stage">
+            <div class="stage-time">15:25</div><div class="stage-dot"></div>
+            <div><h3>⑨ Middle Head forts → Balmoral</h3><p>看完 Outer Middle Head 后，沿 <b>Old Fort Road / Governors Road</b> 回到 Middle Head Road 一带，跟 <b>Balmoral</b> 指示下行。最后一段会穿过公园和楼梯到 Balmoral Beach；岔路多时直接点“导航到终点”。</p><div class="micro"><span class="pill">约 1.5–2 km</span><span class="pill">下坡与楼梯</span></div></div>
+          </article>
+          <article class="stage">
+            <div class="stage-time">16:35</div><div class="stage-dot"></div>
+            <div><h3>⑩ Balmoral Beach 完成</h3><p>目标 16:35 左右到海滩，留出日落前缓冲。这里有厕所、咖啡馆和公交；回程可搭 238，也可以先找吃的，毕竟 11 km 之后沙拉已经很难说服人了。</p><div class="micro"><span class="pill">终点设施齐全</span><span class="pill">238 公交</span></div></div>
+          </article>
+        </div>
+
+        <aside class="panel map-card">
+          <div id="map" aria-label="路线地图"></div>
+          <div class="map-caption"><b style="color:var(--text)">地图使用提示：</b>点数字看地名。绿色虚线是关键点之间的示意连接；树林里不要照着直线穿灌木，现场只走正式步道。</div>
+        </aside>
+      </div>
+
+      <div class="panel turn-card">
+        <h3>四个最容易走错的地方</h3>
+        <div class="turn-grid">
+          <div class="turn"><div class="num">01 · WHARF</div><strong>别爬到动物园主入口</strong><p>Athol Wharf Road 只上坡几分钟，随后转入 Bradleys Head 海岸步道。</p></div>
+          <div class="turn"><div class="num">02 · TAYLORS BAY</div><strong>海滩支线明天先跳过</strong><p>看到 Taylors Bay 下坡岔口，继续选 Chowder Bay / Chowder Head，保住日落缓冲。</p></div>
+          <div class="turn danger"><div class="num">03 · SERGEANTS’ MESS</div><strong>公交站不是终点</strong><p>在小环岛/停车区找 Bungaree Walkway 的上山楼梯；上次不会走就是卡在这里。</p></div>
+          <div class="turn danger"><div class="num">04 · GEORGES HEAD</div><strong>14:30 不再硬走炮台线</strong><p>晚了就改短线。日落不会因为我们“就差一点”而礼貌推迟。</p></div>
         </div>
       </div>
-      <div class="legend">
-        <span class="item"><span class="marker-dot" style="background:#2563eb"></span>集合点</span>
-        <span class="item"><span class="marker-dot" style="background:#22c55e"></span>下船点</span>
-        <span class="item"><span class="marker-dot" style="background:#f97316"></span>打卡/冥想</span>
-        <span class="item"><span class="marker-dot" style="background:#a855f7"></span>公交站</span>
-        <span class="item"><span class="marker-dot" style="background:#ef4444"></span>回程码头</span>
-      </div>
     </section>
 
-    <!-- 时间表 -->
-    <section class="card">
-      <div class="section-title">
-        <h2>行程时间表</h2>
-        <span class="muted">右侧为机动缓冲（±10–15 分钟）</span>
-      </div>
-      <div id="timeline" class="timeline"></div>
-    </section>
-
-    <!-- 路线与集合说明 -->
-    <section class="card">
-      <div class="section-title"><h2>路线与集合说明</h2></div>
-      <div class="grid" style="gap:10px">
-        <div class="hint">
-          <strong>集合：</strong>11:30 am 于 Circular Quay Wharf 4。 若逾时 20 分钟，建议直接乘坐渡轮前往 <strong>Taronga Zoo Wharf</strong> 与队伍汇合。
+    <section id="options">
+      <div class="section-head"><div><div class="section-kicker">Decision Protocol</div><h2>完整版 vs. 短线</h2></div><div class="section-note">不是“走不动才撤”，而是提前管理时间。聪明的路线会给自己留出口。</div></div>
+      <div class="split-grid">
+        <div class="panel option full">
+          <div class="eyebrow">GO FULL</div><h3>14:30 前到 Georges Head</h3>
+          <p>继续 Middle Head 官方步道，炮台、观察塔和海港视角最完整。</p>
+          <ul><li>剩余约 4.5–5 km</li><li>预计 16:20–16:50 到 Balmoral</li><li>沿 Middle Head – Gubbuh Gubbuh 官方标牌</li></ul>
+          <a class="button primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Georges+Head+Lookout%2C+Mosman+NSW&destination=Balmoral+Beach%2C+Mosman+NSW&travelmode=walking&waypoints=Middle+Head+-+Gubbuh+Gubbuh%2C+Mosman+NSW">打开完整版后半程 ↗</a>
         </div>
-        <div>
-          <strong>中途加入/离队：</strong>可在以下任一点合流或离队：
-          <ul>
-            <li>Taronga Zoo Wharf（去程下船点）</li>
-            <li>Bradleys Head Amphitheatre（观景与冥想地）</li>
-            <li>Chowder Bay Rd opp Sydney Institute of Marine Science（Route 111 站）</li>
-          </ul>
-        </div>
-        <div class="muted small">
-          <strong>天气与设施（预计）：</strong>沿线多为海岸林荫步道，部分路段无遮阴；Bradleys Head 附近与 Chowder Bay 周边常见洗手间与饮水点（以现场标识为准）。请做好防晒、补水与台阶路段的行走安全。
+        <div class="panel option short">
+          <div class="eyebrow" style="color:var(--sun);border-color:rgba(255,209,102,.3);background:rgba(255,209,102,.07)">CUT SHORT</div><h3>14:30 后直接去 Balmoral</h3>
+          <p>跳过 Outer/Inner Middle Head 炮台群，改走道路和公园连接线到海滩。</p>
+          <ul><li>省下约 45–75 分钟</li><li>Google 会优先给可通行道路</li><li>仍有 Georges Head 景观，不算“白走”</li></ul>
+          <a class="button secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Georges+Head+Lookout%2C+Mosman+NSW&destination=Balmoral+Beach%2C+Mosman+NSW&travelmode=walking">打开短线导航 ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 备选班次 -->
-    <section class="card">
-      <div class="section-title">
-        <h2>备选班次 <span class="warn small">（出发前请以实时时刻更新）</span></h2>
+    <section id="gear">
+      <div class="section-head"><div><div class="section-kicker">Pack List</div><h2>带什么 / 注意什么</h2></div><div class="section-note">前半段 Grade 3，有很多台阶和短陡坡；后半段路面较好，但旧军事道路、石阶和施工绕行会增加一点不确定性。</div></div>
+      <div class="check-grid">
+        <div class="check"><div class="check-icon">💧</div><strong>水 1–1.5 L / 人</strong><span>Georges Head 没有设施，不要把补水希望寄托在“前面应该有”。</span></div>
+        <div class="check"><div class="check-icon">🥾</div><strong>抓地好的运动鞋</strong><span>大量台阶、树根、旧石路；刚下过雨时尤其容易滑。</span></div>
+        <div class="check"><div class="check-icon">🧥</div><strong>薄外套 + 防晒</strong><span>上午体感约 12°C，午后海边仍有风；帽子和防晒也带上。</span></div>
+        <div class="check"><div class="check-icon">🥪</div><strong>午餐 / 高能量零食</strong><span>Chowder Bay 休息，后半程再补一点糖和盐，腿会更有礼貌。</span></div>
+        <div class="check"><div class="check-icon">🔋</div><strong>手机满电 / 充电宝</strong><span>提前打开网页和 Google Maps；低电量模式会影响定位刷新。</span></div>
+        <div class="check"><div class="check-icon">🚻</div><strong>厕所节点</strong><span>Taronga Wharf、Chowder Bay、Middle Head / Balmoral 附近有；Georges Head 没有。</span></div>
       </div>
-      <ul>
-        <li>去程渡轮（目标 <strong>11:52 am</strong>）：备选  <strong>12:52 pm</strong>（到达约 12 分钟后）<span class="muted"> · 请以当天实时班次更新</span></li>
-        <li>111 路公交（目标 <strong>2:38 pm</strong>）：备选  <strong>3:38 pm</strong>（到达约 14 分钟后）<span class="muted"> · 请以当天实时班次更新</span></li>
-        <li>回程渡轮（目标 <strong>3:30 pm</strong>）：备选 <strong>4:30 pm</strong>（到达约 15 分钟后）<span class="muted"> · 请以当天实时班次更新</span></li>
-      </ul>
-    </section>
-
-    <!-- 注意事项 -->
-    <section class="card">
-      <div class="section-title"><h2>注意事项</h2></div>
-      <div class="twocol">
-        <div class="bullet"><span class="dot" style="background:#0ea5e9"></span>穿着：抓地力好的运动鞋，轻薄防晒衣物，帽子与墨镜</div>
-        <div class="bullet"><span class="dot" style="background:#0ea5e9"></span>装备：1–1.5L 饮水，简易垫/薄坐垫（冥想用），零食</div>
-        <div class="bullet"><span class="dot" style="background:#0ea5e9"></span>食物：因为我们行程附近没有餐馆，欢迎大家带好午餐和干粮分享</div>
-        <div class="bullet"><span class="dot" style="background:#10b981"></span>安全：自负风险，量力而行；沿步道行走，遵守指示牌</div>
-        <div class="bullet"><span class="dot" style="background:#10b981"></span>手机：电量 ≥ 60%，开启定位</div>
-        <div class="bullet"><span class="dot" style="background:#f59e0b"></span>垃圾带走：保持步道清洁</div>
-        <div class="bullet"><span class="dot" style="background:#f59e0b"></span>过敏/不适：提前告知组织者；现场若不适请立刻提出</div>
-        <div class="bullet"><span class="dot" style="background:#ef4444"></span>费用：自理公共交通费用</div>
+      <div class="alert" style="border-color:rgba(255,140,122,.32);background:rgba(255,140,122,.07)">
+        <div class="alert-icon" style="background:rgba(255,140,122,.12);color:var(--coral)">!</div>
+        <div><strong style="color:var(--coral)">施工提醒：</strong><br><span style="color:var(--muted)">Middle Head Outer Forts 和 Georges Head Mine Observing Station 正在修复，可能出现小范围绕行。不要跨越围栏；按临时黄色/施工指示走。</span></div>
+        <a class="button secondary" target="_blank" rel="noopener" href="https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/middle-head-to-georges-head-walking-track/local-alerts">实时查封路</a>
       </div>
     </section>
 
-    <!-- 常见问题 -->
-    <section class="card">
-      <div class="section-title"><h2>常见问题</h2></div>
-      <details>
-        <summary>Q1：我临时迟到/找不到队伍怎么办？</summary>
-        <div class="muted">A：请直接乘渡轮到 Taronga Zoo Wharf 或按地图前往下一个合流点，并在群里共享定位。</div>
-      </details>
-      <details>
-        <summary>Q2：第一次冥想会不会尴尬？</summary>
-        <div class="muted">A：组织者会给出简单引导；自愿参与，尊重彼此感受。</div>
-      </details>
-      <details>
-        <summary>Q3：全程距离与难度？</summary>
-        <div class="muted">A：为轻中等强度的海岸步道，台阶与缓坡为主，预留足够时间与饮水即可。</div>
-      </details>
+    <section id="links">
+      <div class="section-head"><div><div class="section-kicker">Live Links</div><h2>现场一键打开</h2></div><div class="section-note">这些链接会跳到官方实时信息或 Google Maps，不需要 ChatGPT 账号。</div></div>
+      <div class="links">
+        <a class="link-card" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Taronga+Zoo+Wharf%2C+Mosman+NSW&destination=Balmoral+Beach%2C+Mosman+NSW&travelmode=walking&waypoints=Bradleys+Head+Amphitheatre%2C+Mosman+NSW%7CChowder+Bay%2C+Mosman+NSW%7CGeorges+Head+Lookout%2C+Mosman+NSW%7CMiddle+Head+-+Gubbuh+Gubbuh%2C+Mosman+NSW"><strong>🗺 完整 Google 路线</strong><span>包含 Bradleys、Chowder、Georges、Middle Head 关键点</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Sergeants+Mess%2C+Chowder+Bay+Road%2C+Mosman+NSW&travelmode=walking"><strong>📍 Sergeants’ Mess</strong><span>定位上次卡住的位置；到了之后找 Bungaree 楼梯</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Georges+Head+Lookout%2C+Mosman+NSW&travelmode=walking"><strong>🔭 Georges Head Lookout</strong><span>军事观察塔和 14:30 决策点</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://transportnsw.info/routes/details/sydney-buses-network/111/29111"><strong>🚌 111 公交</strong><span>Chowder Bay ↔ South Mosman Wharf，第一撤退方案</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://transportnsw.info/routes/details/sydney-buses-network/238/29238"><strong>🚌 238 公交</strong><span>Balmoral ↔ Taronga Zoo Wharf，终点回程选项</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://www.bom.gov.au/places/nsw/mosman/forecast/detailed/"><strong>🌤 BOM Mosman</strong><span>明早出门前再看一次逐时天气</span></a>
+      </div>
+      <div class="source-note">
+        路线基础信息来自 NSW National Parks（Taronga–Chowder Bay 4 km / 1.5–2.5 h / Grade 3；Georges–Middle Head 3 km / 1–2 h / Grade 2）与 Sydney Harbour Federation Trust。天气为 BOM 于 2026-07-25 查询的 2026-07-26 Mosman 逐时预报；日落时间约 17:11。网站路线与时间为慢速小组规划，不替代现场标识、封路通知或个人安全判断。紧急情况拨 000。
+      </div>
     </section>
+  </main>
 
-    
+  <div class="sticky">
+    <div class="sticky-inner">
+      <a class="button primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Taronga+Zoo+Wharf%2C+Mosman+NSW&destination=Balmoral+Beach%2C+Mosman+NSW&travelmode=walking&waypoints=Bradleys+Head+Amphitheatre%2C+Mosman+NSW%7CChowder+Bay%2C+Mosman+NSW%7CGeorges+Head+Lookout%2C+Mosman+NSW%7CMiddle+Head+-+Gubbuh+Gubbuh%2C+Mosman+NSW">Google Maps 打开路线</a>
+      <button class="button secondary" id="shareBottom" aria-label="分享"><span class="share-label">分享</span> ↗</button>
+    </div>
   </div>
+  <div class="toast" id="toast">链接已复制</div>
 
-  
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script>
-  // === 轻量 JSON 数据：关键点位与时间表 ===
-  const DATA = {
-    dateISO: '2025-10-25', // Australia/Sydney
-    title: '春日徒步冥想会（Taronga Zoo → Bradleys Head → Chowder Bay）',
-    timezone: 'Australia/Sydney',
-    points: [
-      { key:'meet', name:'集合点｜Circular Quay Wharf 4', type:'meet', time:'11:30 am', lat:-33.86125, lng:151.21190, gmaps:'Circular Quay Wharf 4', note:'在 Wharf 4 集合，逾时 20 分钟可直接前往 Taronga Zoo Wharf 与队伍汇合。' },
-      { key:'ferry_in', name:'去程下船｜Taronga Zoo Wharf', type:'ferry_in', time:'12:04 pm', lat:-33.84350, lng:151.23910, gmaps:'Taronga Zoo Wharf', note:'从 Circular Quay 11:52 am 渡轮出发，约 12:04 pm 抵达。' },
-      { key:'view_meditate', name:'观景与冥想｜Bradleys Head Amphitheatre', type:'meditate', time:'12:30–1:30 pm', lat:-33.85260, lng:151.24740, gmaps:'Bradleys Head Amphitheatre', note:'观景 + 冥想 2 sets + 讨论（45–60 分钟），约 1:30 pm 继续出发。' },
-      { key:'bus_stop', name:'公交站｜Chowder Bay Rd opp Sydney Institute of Marine Science', type:'bus', time:'2:38 pm', lat:-33.84290, lng:151.25660, gmaps:'Chowder Bay Rd opp Sydney Institute of Marine Science', note:'计划乘 Route 111，2:38 pm 上车 → 2:52 pm 抵达 South Mosman Wharf。' },
-      { key:'ferry_out', name:'回程渡轮｜South Mosman Wharf', type:'ferry_out', time:'3:30 pm', lat:-33.84100, lng:151.24440, gmaps:'South Mosman Wharf', note:'乘 3:30 pm 渡轮，约 3:45 pm 到达 Circular Quay。' }
-    ],
-    timeline: [
-      { t:'11:30 am', title:'集合（Wharf 4）', hint:'±10–15 分钟机动' },
-      { t:'11:52 am → 12:04 pm', title:'渡轮开 → 到（Taronga Zoo Wharf）', hint:'±10–15 分钟机动' },
-      { t:'12:30 pm', title:'抵达 Bradleys Head Amphitheatre', hint:'±10–15 分钟机动' },
-      { t:'12:30–1:30 pm', title:'观景 + 冥想 + 讨论（45–60 分钟）', hint:'±10–15 分钟机动' },
-      { t:'1:30 pm', title:'继续徒步前往 Chowder Bay 路 111 站', hint:'±10–15 分钟机动' },
-      { t:'2:38 pm → 2:52 pm', title:'乘 111 → 到 South Mosman Wharf', hint:'±10–15 分钟机动' },
-      { t:'3:30 pm → 约 3:45 pm', title:'回程渡轮 → 到 Circular Quay', hint:'±10–15 分钟机动' }
-    ],
-    lines: [
-      // 徒步段（示意 polyline）
-      { from:'ferry_in', to:'view_meditate' },
-      { from:'view_meditate', to:'bus_stop' }
-    ]
-  };
-
-  // === 时间表渲染 ===
-  const tl = document.getElementById('timeline');
-  DATA.timeline.forEach(row => {
-    const div = document.createElement('div');
-    div.className = 'tl-item';
-    div.innerHTML = `<div class="time">${row.t}</div><div>${row.title}</div><div class="muted">${row.hint}</div>`;
-    tl.appendChild(div);
-  });
-
-  // === 地图渲染 ===
-  const map = L.map('map', { zoomControl: true, scrollWheelZoom: true });
-  const tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap'
-  }).addTo(map);
-
-  const colors = { meet:'#2563eb', ferry_in:'#22c55e', meditate:'#f97316', bus:'#a855f7', ferry_out:'#ef4444' };
-  const bounds = [];
-
-  function makeDivIcon(hex){
-    return L.divIcon({
-      html:`<div style="width:14px;height:14px;border-radius:999px;background:${hex};border:2px solid #fff;box-shadow:0 0 0 2px rgba(2,6,23,.15)"></div>`,
-      className:'', iconSize:[14,14]
-    });
-  }
-
-  const pointByKey = Object.fromEntries(DATA.points.map(p=>[p.key,p]));
-
-  DATA.points.forEach(p=>{
-    const icon = makeDivIcon(colors[p.type]||'#0ea5e9');
-    const m = L.marker([p.lat,p.lng], { icon }).addTo(map);
-    bounds.push([p.lat,p.lng]);
-    const gq = encodeURIComponent(p.gmaps);
-    const osm = `https://www.openstreetmap.org/search?query=${gq}`;
-    const apple = `https://maps.apple.com/?q=${gq}`;
-    const bing = `https://www.bing.com/maps?q=${gq}`;
-    const popup = `
-      <div style="min-width:200px">
-        <strong>${p.name}</strong><br/>
-        <span class="muted">计划时间：${p.time}</span><br/>
-        <span class="muted">${p.note||''}</span><br/>
-        <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">
-          <a href="${osm}" target="_blank" rel="noopener">OSM 导航</a>
-          <a href="${apple}" target="_blank" rel="noopener">Apple 地图</a>
-          <a href="${bing}" target="_blank" rel="noopener">Bing 地图</a>
-        </div>
-        <div class="muted" style="margin-top:2px;font-size:11px">（若 Google 受限请使用上方任意一项）</div>
-      </div>`;
-    m.bindPopup(popup);
-  });
-
-  // 折线（示意）
-  const lines = DATA.lines.map(seg=>{
-    const a = pointByKey[seg.from], b = pointByKey[seg.to];
-    const pl = L.polyline([[a.lat,a.lng],[b.lat,b.lng]], { color:'#0ea5e9', weight:4, opacity:0.9, dashArray:'6,6' }).addTo(map);
-    return pl;
-  });
-
-  // 视野控制
-  const allBounds = L.latLngBounds(bounds);
-  map.fitBounds(allBounds.pad(0.2));
-  document.getElementById('fitAll').onclick = ()=> map.fitBounds(allBounds.pad(0.2));
-  document.getElementById('resetView').onclick = ()=> map.setView([-33.848,151.245], 15);
-
-  // 底部按钮链接已在 HTML 中直接填充，避免 JS 失败导致链接不可用。
-  // 轻量 toast
-  let toastTimer=null;
-  function toast(msg){
-    clearTimeout(toastTimer);
-    const el = document.getElementById('toast') || (function(){
-      const t = document.createElement('div');
-      t.id='toast';
-      t.style.position='fixed'; t.style.left='50%'; t.style.bottom='80px'; t.style.transform='translateX(-50%)';
-      t.style.background='#0f172a'; t.style.color='#fff'; t.style.padding='10px 14px'; t.style.borderRadius='999px'; t.style.boxShadow='var(--shadow)'; t.style.zIndex='9999';
-      document.body.appendChild(t); return t;
-    })();
-    el.textContent = msg;
-    el.style.opacity = '1';
-    toastTimer = setTimeout(()=>{ el.style.opacity='0'; }, 1800);
-  }
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
